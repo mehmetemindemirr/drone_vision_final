@@ -1,0 +1,18 @@
+her terminal öncesi
+source /opt/ros/jazzy/setup.bash.
+
+
+# T1 kamera (sizin komutlarınız)
+source ~/camera_ws/install/setup.bash
+export LIBCAMERA_RPI_TUNING_FILE=/home/pi2/camera_ws/install/libcamera/share/libcamera/ipa/rpi/vc4/imx219_noir.json
+ros2 run camera_ros camera_node --ros-args -p width:=1280 -p height:=960 -p orientation:=180
+
+# T2 uçuş (evet yaw_v3.py; içindeki FCU_URL gerçek drone için /dev/ttyS0:115200, MAVROS'u kendisi başlatır)
+python3 yaw_v3.py
+
+# T3 kayıt (T2'den ÖNCE, kalkıştan önce başlatın; --pad-east/--pad-north VERMEYİN)
+python3 tools/pad_recorder.py --topic /camera/image_raw --hfov 62.2 --out kayit.json
+
+# T3 kayıt bitti (drone indi): Ctrl+C. Sonra iniş (T2'deki yaw_v3 bitip MAVROS kapandıktan sonra):
+python3 tools/pad_lander.py --record kayit.json --fcu-url /dev/ttyS0:115200 \
+    --topic /camera/image_raw --hfov 62.2 --start-alt 5 --commit-height 1.0 --sync-max 240
