@@ -39,3 +39,28 @@ python3 tools/pad_recorder.py --pad-east 0 --pad-north 5 --out kayit.json
 # T3 (drone_vision klasöründe)
 cd ~/Desktop/drone_inis_calismasi/drone_vision
 python3 tools/pad_lander.py --record kayit.json --pad-east 0 --pad-north 5 --log inis.csv
+
+
+
+
+
+cd ~/Desktop/drone_vision_final
+source /opt/ros/humble/setup.bash
+python3 yaw_son.py
+
+
+yeni terminaal konum çalışması
+cd ~/Desktop/drone_vision_final/drone_vision
+python3 tools/pad_recorder.py --pad-east 0 --pad-north 5 --out kayit.json
+
+
+cd ~/Desktop/drone_vision_final/drone_vision
+python3 tools/pad_lander.py --record kayit.json --pad-east 0 --pad-north 5 --log inis.csv
+
+
+
+
+
+
+
+

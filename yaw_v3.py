@@ -39,7 +39,7 @@ FCU_URL = 'udp://127.0.0.1:14550@14555'   # SITL
 # FCU_URL = '/dev/ttyS0:115200'            # Gerçek drone (Pi <-> Pixhawk seri hattı)
 
 # -- Kalkış --
-TARGET_ALT = 5.0        # metre (kalkış yüksekliği, ARM noktasına göre)
+TARGET_ALT = 15.0        # metre (kalkış yüksekliği, ARM noktasına göre)
 ALT_TOLERANCE = 0.3     # hedef irtifaya bu kadar yaklaşınca "ulaştı" say
 CLIMB_TIMEOUT = 30.0    # bu sürede irtifaya çıkamazsa inişe geç
 
