@@ -43,3 +43,10 @@ hostname -I
 #sonrasında normak windows artık hangi işletim sistemiyse
 scp pi2@172.20.10.3:~/ros_test.jpg $HOME\Desktop\
 #dersek görseli masaüstüne kaydedecektir. 
+
+
+
+
+
+27.11.2026 da uçmamasının 1 nedeni yanlışlıkla çalıştırma komutunun kod dosyasına yazılması
+sonrasında min heighttten sürekli elendik. sonra min-height 0.1 yaptık. ve kayit_mavi.json a kaydetti ve çalıştı. 
