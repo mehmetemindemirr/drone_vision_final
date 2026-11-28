@@ -16,7 +16,9 @@ python3 yaw_v4.py
 
 # T3 kayıt (T2'den ÖNCE, kalkıştan önce başlatın; --pad-east/--pad-north VERMEYİN)
 python3 tools/pad_recorder.py --topic /camera/image_raw --hfov 62.2 --out kayit.json
-# bu direkt kırmızı veya mavi olarak hangisini okursa direkt json olarak kaydedecektir. 
+#droneda gözlem almamızı sağlayan terminal komutu
+python3 tools/pad_recorder.py --color mavi --topic /camera/image_raw --hfov 62.2     --min-height 0.1 --out kayit_mavi.json
+
 
 # T3 kayıt bitti (drone indi): Ctrl+C. Sonra iniş (T2'deki yaw_v3 bitip MAVROS kapandıktan sonra):
 python3 tools/pad_lander1.py \
