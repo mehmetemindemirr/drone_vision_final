@@ -14,5 +14,13 @@ python3 yaw_v3.py
 python3 tools/pad_recorder.py --topic /camera/image_raw --hfov 62.2 --out kayit.json
 
 # T3 kayıt bitti (drone indi): Ctrl+C. Sonra iniş (T2'deki yaw_v3 bitip MAVROS kapandıktan sonra):
-python3 tools/pad_lander.py --record kayit.json --fcu-url /dev/ttyS0:115200 \
-    --topic /camera/image_raw --hfov 62.2 --start-alt 5 --commit-height 1.0 --sync-max 240
+python3 tools/pad_lander1.py \
+    --record kayit_mavi.json \
+    --color mavi \
+    --fcu-url /dev/ttyS0:115200 \
+    --topic /camera/image_raw \
+    --hfov 62.2 \
+    --start-alt 2 \
+    --blind-below 1.2 \
+    --commit-height 0.8 \
+    --sync-max 240
