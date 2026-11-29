@@ -2,6 +2,9 @@
 
 Karar VERMEZ (hangi aday pad'dir sorusu dedektorun isi); sadece olcer.
 Koordinatlar maskenin kendi piksel olcegindedir, piksel merkezi = tam sayi.
+
+segmentation bize bir maske üretti siyah ve beyaz tamam beyazlar var ama bunun şekli nedir yuvarlak olabilir kare olabilir elips olabilir analysis buna karar veriyor. 
+hangi nesnenin gerçekten pad olduğunu da detector.py da öğreneceğiz.
 """
 from __future__ import annotations
 
@@ -27,6 +30,25 @@ class Candidate:
     touches_border: bool
 
 
+"""
+center     ->   adayın merkez koordinatı 
+radius     ->   eşdeğer daire yarıçapı
+area       ->   daire yarıçapı
+circularity->   daireye benzerlik
+solidity   ->   işbükey ve şekil dolgunluğu
+axis_ratio  ->  elipsin eksen oranı 
+ellipse_iou -> aday ile elipsin örtüşmesi 
+rect_fill -> dikdörtgene göre doluluk
+touches_border-> görüntü sınırına deyiyor mu? 
+
+"""
+
+"""
+findContours sayesinde şeklin sınırını belirliyoruz. RETR_EXTERNAL yalnızca en dış contourları alır. 
+CHAIN_APPROX_NONE contour üzerindeki sınır noktalarını saklar. yani contouru daha az noktaya indirgemeden sınır noktalarını saklar. 
+len <5 diyerek en az 5 nokta istiyoruz. 
+
+"""
 class ShapeAnalyzer:
     def __init__(self, min_area_px: float = 30.0, max_candidates: int = 10):
         self._min_area = min_area_px
