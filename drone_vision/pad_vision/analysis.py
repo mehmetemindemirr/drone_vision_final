@@ -46,7 +46,9 @@ touches_border-> görüntü sınırına deyiyor mu?
 """
 findContours sayesinde şeklin sınırını belirliyoruz. RETR_EXTERNAL yalnızca en dış contourları alır. 
 CHAIN_APPROX_NONE contour üzerindeki sınır noktalarını saklar. yani contouru daha az noktaya indirgemeden sınır noktalarını saklar. 
-len <5 diyerek en az 5 nokta istiyoruz. 
+len <5 diyerek en az 5 nokta istiyoruz. çünkü fitellipse için en az 5 nokta gerekiyor. 
+boundingRect ise şeklin etrafına dikdörtgen çizer. Bunu neden yapıyoruz adayın bulunduğu bölge üzerine çalışmak istediğimiz için. 
+x ve y diktörtgenin sol üst noktaları bw width genişlik bh ise height yükseklik demektir. 
 
 """
 class ShapeAnalyzer:
