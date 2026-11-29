@@ -27,8 +27,7 @@ mesela
 pixel = (15, 180, 200)
 H değeri sınır dışında kaldığı için 0 değeri atanır.
 peki neden 0 veya 255 ya siyahtır ya beyazdır tespit ettiğimiz kısımların beyaz kalması amacımızdır. 
-
-
+yani görüntüden ayırırız aradığımız kırmızı ve mavi padlari. kırmızı ve maviler 255 e atanır. onun dışındaki renkler ise 0 olacaktır. Bu şekilde segmente ederiz. 
 """
 
 
@@ -46,7 +45,7 @@ class ColorSegmenter:
             mask |= cv2.inRange(hsv, np.array(lo, np.uint8), np.array(hi, np.uint8))
 
         k = max(3, int(round(self._kernel_frac * w)))
-        if k % 2 == 0:
+        if k % 2 == 0:        #çift elemanlı kernellerde ortada hücre bulunmaz ama tek elemanlılarda bulunur bu nedenle çiftse eğer 1 ekle diyoruz. 
             k += 1
         kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
         mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)    # tek tuk benekleri sil
