@@ -21,7 +21,7 @@ class Candidate:
     center: Tuple[float, float]   # (u, v)
     radius: float                 # esdeger yaricap = sqrt(alan / pi)
     area: float                   # piksel sayisi (tam)
-    circularity: float            # 4*pi*A/P^2
+    circularity: float            # 4*pi*A/P^2 A alandır yani pi r^2 p contour un çevresidir 2pi.r eğer yerine koyarsak 1 gelecektir yani tam daire. 
     solidity: float               # alan / dis bukey zarf alani
     axis_ratio: float             # fitEllipse kucuk/buyuk eksen
     ellipse_iou: float            # blob ile kendi elipsinin kesisim/birlesim orani
@@ -88,7 +88,7 @@ class ShapeAnalyzer:
             solidity = poly_area / hull_area if hull_area > 0.0 else 0.0
 
             try:
-                (ecx, ecy), (d1, d2), ang = cv2.fitEllipse(cnt)
+                (ecx, ecy), (d1, d2), ang = cv2.fitEllipse(cnt) 
             except cv2.error:
                 continue
             if max(d1, d2) <= 0.0:
